@@ -20,11 +20,12 @@ The Apprentice Learner Architecture is implemented in the form of a RESTful API.
 
 ## ModularAgent
 The ModularAgent type is the agent type you will use in most cases. It represents the current best implementation of the Apprentice Learner API as a modular architecture that can represent a number of different learners. The ModularAgent's `args` object contains the following optional fields:
-* when_learner='decisiontree'
-* where_learner='MostSpecific'
-* heuristic_learner='proportion_correct'
-* how_cull_rule='all',
-* planner='fo_planner',
+
+* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: `decisiontree`, `cobweb`, or `trestle`.
+* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: `mostspecific`, `stateresponselearner`, `relationallearner`, or `specifictogeneral`.
+* `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: `proportioncorrect`, or `totalcorrect`
+* `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following: `first`, `mostparsimonious`, `all`
+* `planner` - Specifies which planner implementation to use for How Search. Must be one of the following: `fo_planner`, or `vectorized_planner`
 * search_depth=1,
 * numerical_epsilon=0.0
 
