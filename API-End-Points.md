@@ -1,4 +1,10 @@
-The Apprentice Learner Architecture is implemented in the form of a RESTful API. Here we document the expected request and response structures for each of the API endpoints.
+The Apprentice Learner Architecture is implemented in the form of a RESTful API. Here we document the expected request and response structures for each of the API endpoints. The 5 current end points are:
+
+* [Create](#Create)
+* [Request](#Request)
+* [Train](#Train)
+* [Check](#Check)
+* [Report](#Report)
 
 # Create
 **Description:** Used to instantiate new agents remotely. 
