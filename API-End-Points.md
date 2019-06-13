@@ -197,3 +197,101 @@ _Optional Fields_
 **Response Format**
 
 A train request is not meant to be treated as a transaction so if the agent is able to update this knowledge without errors it will return a simple HTTP 200 response of `"OK"`.
+
+#Check
+**Description:** Used to provide feedback given a state and action description.
+
+**Targets:** ```localhost:8000/check/{agent_id}```
+
+```localhost:8000/check/{agent_name}```
+
+**Methods:** POST
+
+**Example**
+
+_Request_
+
+```json
+{
+  "selection": "out1",
+  "action": "UpdateTextField",
+  "inputs": {
+    "value": "4"
+  },
+  "state": {
+    "?ele-carry1": {"id": "carry1", "value": "", "contentEditable": true }, 
+    "?ele-carry2": {"id": "carry2", "value": "", "contentEditable": true },
+    "?ele-carry3": {"id": "carry3", "value": "", "contentEditable": true },
+    "?ele-ctatdiv51": {"id": "ctatdiv51"},
+    "?ele-ctatdiv54": {"id": "ctatdiv54"},
+    "?ele-ctatdiv68": {"id": "ctatdiv68"},
+    "?ele-done": {"id": "done"},
+    "?ele-hint": {"id": "hint"},
+    "?ele-inpA1": {"id": "inpA1", "value": "2", "contentEditable": false },
+    "?ele-inpA2": {"id": "inpA2", "value": "2", "contentEditable": false },
+    "?ele-inpA3": {"id": "inpA3", "value": "2", "contentEditable": false },
+    "?ele-inpB1": {"id": "inpB1", "value": "2", "contentEditable": false },
+    "?ele-inpB2": {"id": "inpB2", "value": "3", "contentEditable": false },
+    "?ele-inpB3": {"id": "inpB3", "value": "1", "contentEditable": false },
+    "?ele-out1": {"id": "out1", "value": "", "contentEditable": true },
+    "?ele-out2": {"id": "out2", "value": "", "contentEditable": true },
+    "?ele-out3": {"id": "out3", "value": "", "contentEditable": true },
+    "?ele-out4": {"id": "out4", "value": "", "contentEditable": true }
+  }
+}
+```
+
+_Response_
+
+```json
+{"correct":true}
+```
+
+**Request Format**
+
+_Required Field_
+* `selection` - The name of the target of the action being assessed.
+* `action` - The name of the kind of action being assessed.
+* `inputs` - An object whose fields describe the named arguments to the action being assessed.
+* `state` - A JSON description of the current state of the interface or learning environment. The format used within this state description can vary widely and there are number of special encoding formalism that can be applied. In general, we support the [super-set of the JSON specification](https://concept-formation.readthedocs.io/en/latest/instance_representation.html) used in the concept_formation library.
+
+**Response Format**
+
+_Fields_
+* `correct` - A boolean flag for whether the action is correct or not.
+
+#Report
+**Description:** Used to provide basic usage statistic information on a particular agent.
+
+**Targets:** ```localhost:8000/report/{agent_id}```
+
+```localhost:8000/report/{agent_name}```
+
+**Methods:** GET
+
+**Example**
+
+_Response_
+
+```json
+{
+   'id': 2,
+   'name': "Test-Agent",
+   'num_request': 12,
+   'num_train': 13,
+   'num_check': 0,
+   'created': Need to confirm format,
+   'updated': Need to confirm format
+}
+```
+
+**Response Format**
+
+_Fields_
+* `id` - The agent's id used to reference it.
+* `name` - The agent's readable name that can also be used for reference.
+* `num_request` - The number of times the request target has been called on the agent.
+* `num_train` - The number of times the train target has been called on the agent.
+* `num_check` - The number of times the check target has been called on the agent.
+* `created` - The time stamp from when the agent was created. In the timezone of the server.
+* `updated` - The time stamp of the last time the agent's internal state was updated. Functionally this corresponds to the last time a successful train request was made.
