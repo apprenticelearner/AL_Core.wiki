@@ -26,24 +26,22 @@ The ModularAgent type is the agent type you will use in most cases. It represent
 * `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: `proportioncorrect`, or `totalcorrect`
 * `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following: `first`, `mostparsimonious`, `all`
 * `planner` - Specifies which planner implementation to use for How Search. Must be one of the following: `fo_planner`, or `vectorized_planner`
-* search_depth=1,
-* numerical_epsilon=0.0
-
+* `search_depth` - Specifies the depth of explanation to use for how search.
+* `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
 
 ## WhereWhenHowNoFoa
+The WhereWhenHowNoFoa is an older implementation of the Apprentice Learner on which the ModularAgent is based. You will likely never use it directly unless you are trying to replicate an old finding or doing some regression testing. The WhereWhenHowNoFoa's `args` object contains the following optional fields:
+
+* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: `decisiontree`, `cobweb`, or `trestle`.
+* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: `mostspecific`, `stateresponselearner`, `relationallearner`, or `specifictogeneral`.
+* `search_depth` - Specifies the depth of explanation to use for how search.
+* `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
 
 ## RLAgent
+The RLAgent is an early implementation of a Reinforcement Learning based agent. It is currently an experimental agent so it is not likely to be used. The RLAgent's `args` object does not support any fields.
 
 ## Memo
+The Memo agent is basic agent that simply memorizes state action pairs and responds with the highest reward, demonstrated action for a given request. It mainly exists for testing the other API targets.
 
 ## Stub
-
-```json
-{ 
-   "agent_type":"ModularAgent",
-   "project_id":1,
-   "feature_set":[...],
-   "function_set":[...],
-   "args":{}
-}
-```
+Like the Memo agent, the Stub agent implements each of the core API targets as no-ops. It also mainly exists for API testing purposes.
