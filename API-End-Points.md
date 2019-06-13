@@ -21,11 +21,25 @@ The Apprentice Learner Architecture is implemented in the form of a RESTful API.
 ## ModularAgent
 The ModularAgent type is the agent type you will use in most cases. It represents the current best implementation of the Apprentice Learner API as a modular architecture that can represent a number of different learners. The ModularAgent's `args` object contains the following optional fields:
 
-* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: `decisiontree`, `cobweb`, or `trestle`.
-* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: `mostspecific`, `stateresponselearner`, `relationallearner`, or `specifictogeneral`.
-* `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: `proportioncorrect`, or `totalcorrect`
-* `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following: `first`, `mostparsimonious`, `all`
-* `planner` - Specifies which planner implementation to use for How Search. Must be one of the following: `fo_planner`, or `vectorized_planner`
+* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: 
+  * `decisiontree` - A standard decision tree classifier. Uses the implementation of [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier) from scikit.
+  * `cobweb` - A hierarchical concept formation tree that can be applied to mixed nominal and numeric data. Uses the implementation of [Cobweb3](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#concept_formation.cobweb3) from the concept_formation library.
+  * `trestle` - A hierarhcical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
+* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: 
+  * `mostspecific`
+  * `stateresponselearner`
+  * `relationallearner`
+  * `specifictogeneral`
+* `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: 
+  * `proportioncorrect` - Resolves skill conflicts by favoring the skill with the highest percentage of being correct in the past.
+  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the highest total correct applications.
+* `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following:
+  * `first` - how search returns the first explanation that successfully covers the demonstration.
+  * `mostparsimonious` - how search returns the shortest explanation that successfully covers the demonstration 
+  * `all` - how search returns all explanations
+* `planner` - Specifies which planner implementation to use for How Search. Must be one of the following: 
+  * `fo_planner` - A first order logic planner. This is the original implementation of the Apprentice Learner but can be slower in some situations.
+  * `vectorized_planner` - A vectorized implementation of a planner. This implementation is faster but can currently only be applied to numerical data and a subset of operators.
 * `search_depth` - Specifies the depth of explanation to use for how search.
 * `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
 
@@ -45,3 +59,16 @@ The Memo agent is basic agent that simply memorizes state action pairs and respo
 
 ## Stub
 Like the Memo agent, the Stub agent implements each of the core API targets as no-ops. It also mainly exists for API testing purposes.
+
+# Request
+**Description:** Used to request an action description from the 
+
+**Target:** ```localhost:8000/create/```
+
+**Methods:** POST
+
+**Required Fields**
+
+**Optional Fields**
+
+# Train
