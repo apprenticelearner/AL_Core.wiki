@@ -275,13 +275,13 @@ _Response_
 
 ```json
 {
-   'id': 2,
-   'name': "Test-Agent",
-   'num_request': 12,
-   'num_train': 13,
-   'num_check': 0,
-   'created': Need to confirm format,
-   'updated': Need to confirm format
+   "id": 2,
+   "name": "Test-Agent",
+   "num_request": 12,
+   "num_train": 13,
+   "num_check": 0,
+   "created": Need to confirm format,
+   "updated": Need to confirm format
 }
 ```
 
