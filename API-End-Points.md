@@ -7,68 +7,193 @@ The Apprentice Learner Architecture is implemented in the form of a RESTful API.
 
 **Methods:** POST
 
-**Required Fields**
-* `agent_type` - Defines the type of agent you want to create and changes the interpretation of some of the other fields, see below. Must be one of the following: `ModularAgent`, `WhereWhenHowNoFoa`, `RLAgent`, `Memo`, `Stub`.
-* `args` - Used to provide additional parameters to the creation of the Agent based on `agent_type`, 
+**Example**
 
-**Optional Fields**
+_Request_
+
+```json
+{
+  "agent_type": "ModularAgent",
+  "args": {
+    "when_learner": "decisiontree",
+    "where_learner": "mostspecific",
+    "heuristic_learner": "proportioncorrect",
+    "how_cull_rule": "mostparsimonious",
+    "planner": "vectorized_planner",
+    "search_depth": 2,
+    "numerical_epsilon": 0.0
+  },
+  "project_id": 1,
+  "feature_set": [],
+  "function_set": [],
+  "stay_active": false,
+  "dont_save": false
+}
+```
+
+_Response_
+
+```json
+{"agent_id":12}
+```
+
+**Request Format**
+
+_Required Fields_
+* `agent_type` - Defines the type of agent you want to create and changes the interpretation of some of the other fields, see below. Must be one of the following: `ModularAgent`, `WhereWhenHowNoFoa`, `RLAgent`, `Memo`, `Stub`.
+
+_Optional Fields_
+* `name` - A human readable name for the agent that can also be used to reference it in future calls.
+* `args` - Used to provide additional parameters to the creation of the Agent based on `agent_type`. See the [page on Agent Types](https://github.com/cmaclell/apprentice_learner_api/wiki/Agent-Types) for more information on the expected structure for each `agent_type`.
 * `project_id` - Associates the agent to a particular project. Projects are mainly used for organization and to provide a agents with a common set of initial operators for relational inference and how search. Agents are automatically assigned to the default project (1) if left unspecified. Must be an integer > 0.
 * `feature_set` - A list specifying an additional set of initial operators this agent can use to perform relational inference. Must be a list of int ids or string names.
 * `function_set` - A list specifying an additional set of initial operators this agent can use to perform how search. Must be a list of int ids or string names.
 * `stay_active` - A boolean flag for whether to maintain the agent in RAM as the active agent or allowing it to be saved in and out of RAM. Default is false.
 * `dont_save` - A boolean flag for whether to prevent saving the agent into the database during future calls. Default is false.
 
-## ModularAgent
-The ModularAgent type is the agent type you will use in most cases. It represents the current best implementation of the Apprentice Learner API as a modular architecture that can represent a number of different learners. The ModularAgent's `args` object contains the following optional fields:
+**Response Format**
 
-* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: 
-  * `decisiontree` - A standard decision tree classifier. Uses the implementation of [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier) from scikit.
-  * `cobweb` - A hierarchical concept formation tree that can be applied to mixed nominal and numeric data. Uses the implementation of [Cobweb3](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#concept_formation.cobweb3) from the concept_formation library.
-  * `trestle` - A hierarhcical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
-* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: 
-  * `mostspecific`
-  * `stateresponselearner`
-  * `relationallearner`
-  * `specifictogeneral`
-* `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: 
-  * `proportioncorrect` - Resolves skill conflicts by favoring the skill with the highest percentage of being correct in the past.
-  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the highest total correct applications.
-* `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following:
-  * `first` - how search returns the first explanation that successfully covers the demonstration.
-  * `mostparsimonious` - how search returns the shortest explanation that successfully covers the demonstration 
-  * `all` - how search returns all explanations
-* `planner` - Specifies which planner implementation to use for How Search. Must be one of the following: 
-  * `fo_planner` - A first order logic planner. This is the original implementation of the Apprentice Learner but can be slower in some situations.
-  * `vectorized_planner` - A vectorized implementation of a planner. This implementation is faster but can currently only be applied to numerical data and a subset of operators.
-* `search_depth` - Specifies the depth of explanation to use for how search.
-* `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
+_Fields_
 
-## WhereWhenHowNoFoa
-The WhereWhenHowNoFoa is an older implementation of the Apprentice Learner on which the ModularAgent is based. You will likely never use it directly unless you are trying to replicate an old finding or doing some regression testing. The WhereWhenHowNoFoa's `args` object contains the following optional fields:
-
-* `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: `decisiontree`, `cobweb`, or `trestle`.
-* `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: `mostspecific`, `stateresponselearner`, `relationallearner`, or `specifictogeneral`.
-* `search_depth` - Specifies the depth of explanation to use for how search.
-* `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
-
-## RLAgent
-The RLAgent is an early implementation of a Reinforcement Learning based agent. It is currently an experimental agent so it is not likely to be used. The RLAgent's `args` object does not support any fields.
-
-## Memo
-The Memo agent is basic agent that simply memorizes state action pairs and responds with the highest reward, demonstrated action for a given request. It mainly exists for testing the other API targets.
-
-## Stub
-Like the Memo agent, the Stub agent implements each of the core API targets as no-ops. It also mainly exists for API testing purposes.
+ * `agent_id` - The id used to reference the created agent in the future.
 
 # Request
 **Description:** Used to request an action description from the 
 
-**Target:** ```localhost:8000/create/```
+**Targets:** ```localhost:8000/request/{agent_id}```
+
+```localhost:8000/request/{agent_name}```
 
 **Methods:** POST
 
-**Required Fields**
+**Example**
 
-**Optional Fields**
+_Request_
+
+```json
+{
+  "state": {
+    "?ele-carry1": {"id": "carry1", "value": "", "contentEditable": true }, 
+    "?ele-carry2": {"id": "carry2", "value": "", "contentEditable": true },
+    "?ele-carry3": {"id": "carry3", "value": "", "contentEditable": true },
+    "?ele-ctatdiv51": {"id": "ctatdiv51"},
+    "?ele-ctatdiv54": {"id": "ctatdiv54"},
+    "?ele-ctatdiv68": {"id": "ctatdiv68"},
+    "?ele-done": {"id": "done"},
+    "?ele-hint": {"id": "hint"},
+    "?ele-inpA1": {"id": "inpA1", "value": "2", "contentEditable": false },
+    "?ele-inpA2": {"id": "inpA2", "value": "2", "contentEditable": false },
+    "?ele-inpA3": {"id": "inpA3", "value": "2", "contentEditable": false },
+    "?ele-inpB1": {"id": "inpB1", "value": "2", "contentEditable": false },
+    "?ele-inpB2": {"id": "inpB2", "value": "3", "contentEditable": false },
+    "?ele-inpB3": {"id": "inpB3", "value": "1", "contentEditable": false },
+    "?ele-out1": {"id": "out1", "value": "", "contentEditable": true },
+    "?ele-out2": {"id": "out2", "value": "", "contentEditable": true },
+    "?ele-out3": {"id": "out3", "value": "", "contentEditable": true },
+    "?ele-out4": {"id": "out4", "value": "", "contentEditable": true }
+  }
+}
+```
+
+_Response_
+
+If the agent has a skill relevant to the state:
+```json
+{
+  "selection":"out1",
+  "action":"UpdateTextField",
+  "inputs":{ "value":"4" }
+}
+```
+
+If the agent does not have a skill relevant to the state:
+```json
+{}
+```
+
+**Request Format**
+
+_Required Field_
+* `state` - A JSON description of the current state of the interface or learning environment. The format used within this state description can vary widely and there are number of special encoding formalism that can be applied. In general, we support the [super-set of the JSON specification](https://concept-formation.readthedocs.io/en/latest/instance_representation.html) used in the concept_formation library.
+
+**Response Format**
+
+The response format to an action request varies depending on whether or not the agent was able to successfully produce an action for the provided state.
+
+_Fields_
+
+If the agent could produce an action:
+* `selection` - The name of the element being acted on
+* `action` - The operation being performed on the selection
+* `inputs` - An object containing the named arguments to the action being performed.
+
+If the agent could not produce an action it will currently return an empty object. This imply it will require a training demonstration in order to act in a similar situation in the future.
 
 # Train
+**Description:** Used to provide a training demonstration to an agent.
+
+**Targets:** ```localhost:8000/train/{agent_id}```
+
+```localhost:8000/train/{agent_name}```
+
+**Methods:** POST
+
+**Example**
+
+_Request_
+
+```json
+{
+  "selection": "out1",
+  "action": "UpdateTextField",
+  "inputs": {
+    "value": "4"
+  },
+  "reward": 1,
+  "state": {
+    "?ele-carry1": {"id": "carry1", "value": "", "contentEditable": true }, 
+    "?ele-carry2": {"id": "carry2", "value": "", "contentEditable": true },
+    "?ele-carry3": {"id": "carry3", "value": "", "contentEditable": true },
+    "?ele-ctatdiv51": {"id": "ctatdiv51"},
+    "?ele-ctatdiv54": {"id": "ctatdiv54"},
+    "?ele-ctatdiv68": {"id": "ctatdiv68"},
+    "?ele-done": {"id": "done"},
+    "?ele-hint": {"id": "hint"},
+    "?ele-inpA1": {"id": "inpA1", "value": "2", "contentEditable": false },
+    "?ele-inpA2": {"id": "inpA2", "value": "2", "contentEditable": false },
+    "?ele-inpA3": {"id": "inpA3", "value": "2", "contentEditable": false },
+    "?ele-inpB1": {"id": "inpB1", "value": "2", "contentEditable": false },
+    "?ele-inpB2": {"id": "inpB2", "value": "3", "contentEditable": false },
+    "?ele-inpB3": {"id": "inpB3", "value": "1", "contentEditable": false },
+    "?ele-out1": {"id": "out1", "value": "", "contentEditable": true },
+    "?ele-out2": {"id": "out2", "value": "", "contentEditable": true },
+    "?ele-out3": {"id": "out3", "value": "", "contentEditable": true },
+    "?ele-out4": {"id": "out4", "value": "", "contentEditable": true }
+  }
+}
+```
+
+_Response_
+
+If the agent has a skill relevant to the state:
+```
+"OK"
+```
+
+**Request Format**
+
+_Required Field_
+* `selection` - The name of the target of the action being demonstrated.
+* `action` - The name of the kind of action being demonstrated.
+* `inputs` - An object whose fields describe the named arguments to the action being demonstrated.
+* `reward` - A float value between -1.0 and 1.0 denoting whether the agent should view the action as positive or negative. 1.0 implies correct for categorical when learners, while -1.0 implies incorrect. Some configurations are able to interpret 0.0 as a neutral demonstration.
+* `state` - A JSON description of the current state of the interface or learning environment. The format used within this state description can vary widely and there are number of special encoding formalism that can be applied. In general, we support the [super-set of the JSON specification](https://concept-formation.readthedocs.io/en/latest/instance_representation.html) used in the concept_formation library.
+
+_Optional Fields_
+* `skill_label` - An explicit label for the skill being demonstrated. Skill labels represent a hard disjuncture in the agent's knowledge in that demonstrations for one skill_label will never be considered candidates for a different skill_label. If left off all demonstrations are assigned `"NO_LABEL"` and the agent will reason about which skills to associated the demonstration with.
+* `foci_of_attention` - Specifies a set of foci of attention that describe the elements of the broader state that are specifically relevant for explaining the demonstration. Providing these can potentially improve performance.
+* `correct` - A boolean describing whether or not the action should be viewed as correct. This can be used in place of the reward field, where a value of true is equivalent to a 1.0 reward. This is primarily kept around as a legacy support for how specifying correctness used to work.
+
+**Response Format**
+
+A train request is not meant to be treated as a transaction so if the agent is able to update this knowledge without errors it will return a simple HTTP 200 response of `"OK"`.
