@@ -6,7 +6,7 @@ The ModularAgent type is the agent type you will use in most cases. It represent
 * `when_learner` - Specifies which implementation to use for when learning. Must be one of the following: 
   * `decisiontree` - A standard decision tree classifier. Uses the implementation of [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier) from scikit.
   * `cobweb` - A hierarchical concept formation tree that can be applied to mixed nominal and numeric data. Uses the implementation of [Cobweb3](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#concept_formation.cobweb3) from the concept_formation library.
-  * `trestle` - A hierarhcical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
+  * `trestle` - A hierarchical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
 * `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: 
   * `mostspecific`
   * `stateresponselearner`
@@ -14,7 +14,7 @@ The ModularAgent type is the agent type you will use in most cases. It represent
   * `specifictogeneral`
 * `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: 
   * `proportioncorrect` - Resolves skill conflicts by favoring the skill with the highest percentage of being correct in the past.
-  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the highest total correct applications.
+  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the most prior correct applications, with considering incorrect applications.
 * `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following:
   * `first` - how search returns the first explanation that successfully covers the demonstration.
   * `mostparsimonious` - how search returns the shortest explanation that successfully covers the demonstration 
