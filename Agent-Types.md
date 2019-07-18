@@ -14,7 +14,7 @@ The ModularAgent type is the agent type you will use in most cases. It represent
   * `specifictogeneral`
 * `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: 
   * `proportioncorrect` - Resolves skill conflicts by favoring the skill with the highest percentage of being correct in the past.
-  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the most prior correct applications, with considering incorrect applications.
+  * `totalcorrect` - Resolves skill conflicts by favoring the skill with the most prior correct applications, without considering incorrect applications.
 * `how_cull_rule` - Specifies which implementation to use to limit the How Search. Must be one of the following:
   * `first` - how search returns the first explanation that successfully covers the demonstration.
   * `mostparsimonious` - how search returns the shortest explanation that successfully covers the demonstration 
