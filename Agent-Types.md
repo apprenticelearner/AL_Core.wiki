@@ -46,7 +46,7 @@ The WhereWhenHowNoFoa is an older implementation of the Apprentice Learner on wh
 The RLAgent is an early implementation of a Reinforcement Learning based agent. It is currently an experimental agent so it is not likely to be used. The RLAgent's `args` object does not support any fields.
 
 # Memo
-The Memo agent is basic agent that simply memorizes state action pairs and responds with the highest reward, demonstrated action for a given request. It mainly exists for testing the other API targets.
+The Memo agent is a basic agent that simply memorizes an association of state-action pairs to rewards on train and responds the highest reward action for a given state on request. It mainly exists for baseline comparisons and testing.
 
 # Stub
 Like the Memo agent, the Stub agent implements each of the core API targets as no-ops. It also mainly exists for API testing purposes.
