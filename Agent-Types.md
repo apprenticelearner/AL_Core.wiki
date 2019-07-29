@@ -8,10 +8,8 @@ The ModularAgent type is the agent type you will use in most cases. It represent
   * `cobweb` - A hierarchical concept formation tree that can be applied to mixed nominal and numeric data. Uses the implementation of [Cobweb3](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#concept_formation.cobweb3) from the concept_formation library.
   * `trestle` - A hierarchical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
 * `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: 
-  * `mostspecific`
-  * `stateresponselearner`
-  * `relationallearner`
-  * `specifictogeneral`
+  * `mostspecific`- Creates retrieval patterns based on the most specific description of where values are.
+  * `specifictogeneral` - Creates retrieval patterns that start from a specific description and then generalizes patterns as more examples come in.
 * `heuristic_learner` - Specifies which implementation to use for which learning. Must be one of the following: 
   * `proportioncorrect` - Resolves skill conflicts by favoring the skill with the highest percentage of being correct in the past.
   * `totalcorrect` - Resolves skill conflicts by favoring the skill with the most prior correct applications, without considering incorrect applications.
@@ -34,10 +32,8 @@ The WhereWhenHowNoFoa is an older implementation of the Apprentice Learner on wh
   * `cobweb` - A hierarchical concept formation tree that can be applied to mixed nominal and numeric data. Uses the implementation of [Cobweb3](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#concept_formation.cobweb3) from the concept_formation library.
   * `trestle` - A hierarhcical concept formation tree that can handle structured input data in addition to mixed nominal and numeric data. Uses the implementation of [Trestle](https://concept-formation.readthedocs.io/en/latest/concept_formation.html#module-concept_formation.trestle) from the concept_formation library.
 * `where_learner` - Specifies which implementation to use for where learning. Must be one of the following: 
-  * `mostspecific`
-  * `stateresponselearner`
-  * `relationallearner`
-  * `specifictogeneral`
+  * `mostspecific`- Creates retrieval patterns based on the most specific description of where values are.
+  * `specifictogeneral` - Creates retrieval patterns that start from a specific description and then generalizes patterns as more examples come in.
 * `search_depth` - Specifies the depth of explanation to use for how search.
 * `numerical_epsilon` - Specifies a maximum difference between 2 float values for numbers to be considered equal during planner searches.
 
