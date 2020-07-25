@@ -27,13 +27,10 @@ _Request_
     "how_cull_rule": "mostparsimonious",
     "planner": "vectorized_planner",
     "search_depth": 2,
-    "numerical_epsilon": 0.0
+    "numerical_epsilon": 0.0,
+    "feature_set": [],
+    "function_set": [],
   },
-  "project_id": 1,
-  "feature_set": [],
-  "function_set": [],
-  "stay_active": false,
-  "dont_save": false
 }
 ```
 
