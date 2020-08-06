@@ -1,4 +1,4 @@
-``To use this example you must have the following Apprentice Learner repositories installed:
+To use this example you must have the following Apprentice Learner repositories installed:
 
 * **AL_Core** - (https://github.com/apprenticelearner/AL_Core)
 * **AL_Train** - (https://github.com/apprenticelearner/AL_Train)
