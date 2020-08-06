@@ -18,7 +18,7 @@ Next, the StreakController [AL_outerloop/controllers/streak.py](https://github.c
 
 ```bash
 altrain examples/outer_loop_test_streak.json --outer-loop
-``
+```
 
 The BKT controller [AL_outerloop/controllers/bkt.py](https://github.com/apprenticelearner/AL_outerloop/blob/master/al_outerloop/controllers/bkt.py) implements Bayesian Knowledge Tracing (BKT) to try to choose problems more intelligently. You can demo this controller with the following command:
 
