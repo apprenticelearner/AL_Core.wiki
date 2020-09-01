@@ -14,7 +14,7 @@ To see an example of how adaptive policy training works, navigate to the AL_Oute
 altrain examples/outer_loop_test_random.json --outer-loop
 ```
 
-Next, the StreakController [AL_outerloop/controllers/streak.py](https://github.com/apprenticelearner/AL_outerloop/blob/master/al_outerloop/controllers/streak.py) implements a trategy where learners have to maintain a streak of correct responses to problem steps to be considered to have mastered them. You can demo this controller with the following command:
+Next, the StreakController [AL_outerloop/controllers/streak.py](https://github.com/apprenticelearner/AL_outerloop/blob/master/al_outerloop/controllers/streak.py) implements a strategy where learners have to maintain a streak of correct responses to problem steps to be considered to have mastered them. You can demo this controller with the following command:
 
 ```bash
 altrain examples/outer_loop_test_streak.json --outer-loop
